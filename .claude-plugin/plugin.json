@@ -2,5 +2,7 @@
   "name": "personal",
   "version": "1.0.0",
   "description": "Personal project skills",
-  "author": { "name": "mbabeysekera" }
+  "author": {
+    "name": "mbabeysekera"
+  }
 }
