@@ -30,7 +30,7 @@ Set the `PROJECTS_ROOT` environment variable to your projects folder so
 
 ## Update
 
-After changes are merged into `main`:
+After a new version is [released](#releases):
 
 ```bash
 claude plugin marketplace update personalized-ai-skills
@@ -50,4 +50,28 @@ turn on auto-update for `personalized-ai-skills`.
 3. Check the manifests with `claude plugin validate .`
 4. Open a pull request and merge it.
 
-Neither manifest sets a `version`, so every new commit counts as an update.
+## Releases
+
+Versions follow [semantic versioning](https://semver.org/) and are managed by
+[release-please](https://github.com/googleapis/release-please). Installed copies
+update only when the `version` in `.claude-plugin/plugin.json` changes.
+
+1. Merge work into `main` with Conventional Commits messages.
+2. release-please opens, or refreshes, a release pull request.
+3. Merge that pull request. It bumps the version, updates `CHANGELOG.md`, tags
+   the commit (`vX.Y.Z`) and publishes a GitHub release.
+
+| Commit | Release |
+|---|---|
+| `fix:` | patch |
+| `feat:` | minor |
+| `feat!:` or a `BREAKING CHANGE:` footer | major |
+
+Skills are Markdown, but a change to how a skill behaves is a `feat` or a `fix`.
+Use `docs` only for text such as this README, as it does not start a release.
+
+Do not edit the version, the changelog or the tags by hand, and do not add a
+`version` to `marketplace.json`.
+
+The workflow needs **Settings → Actions → General → Allow GitHub Actions to
+create and approve pull requests** turned on.

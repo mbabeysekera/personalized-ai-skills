@@ -150,6 +150,18 @@ git branch -d <branch>
 after a squash or rebase merge. Confirm the changes are in the default branch
 before suggesting `-D`.
 
+## Releases
+
+A repository with `release-please-config.json` gets its versions from commit
+messages. Do not bump version numbers, edit `CHANGELOG.md` or create version
+tags by hand there.
+
+- Choose the commit type carefully, because it sets the version: `fix` is a
+  patch release, `feat` a minor one, and `!` a major one.
+- `docs` and `chore` commits do not start a release on their own.
+- Merging the release pull request publishes the release. That is the user's
+  decision, like any merge.
+
 ## New project
 
 ```bash
