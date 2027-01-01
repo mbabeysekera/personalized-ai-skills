@@ -166,12 +166,12 @@ When the user asks what is pending, unpushed or stale, run the bundled script
 on the folder that holds their projects:
 
 ```bash
-bash scripts/repo_status.sh <projects-folder>
+bash "${CLAUDE_SKILL_DIR}/scripts/repo_status.sh" <projects-folder>
 ```
 
-`scripts/` is relative to this skill's folder. Use `$PROJECTS_ROOT` if it is
-set, and ask for the folder if you do not know it. The script only reads. It
-lists the repositories that need attention; `--all` lists every one.
+Use `$PROJECTS_ROOT` if it is set, and ask for the folder if you do not know it.
+The script only reads. It lists the repositories that need attention; `--all`
+lists every one.
 
 Ahead and behind counts reflect the last fetch. `--fetch` updates them first,
 which needs the network.

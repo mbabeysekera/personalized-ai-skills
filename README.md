@@ -9,23 +9,45 @@ AI skills used for personal projects
 
 Each skill lives in `skills/<name>/` with a `SKILL.md` and any scripts it needs.
 
+This repository is a Claude Code plugin named `personal`, and also the
+marketplace it is installed from.
+
 ## Install
 
-Copy a skill into your personal Claude Code skills folder, then start a new session.
-
-Linux or Git Bash:
+Once on each machine:
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -r skills/git-ops ~/.claude/skills/
+claude plugin marketplace add mbabeysekera/personalized-ai-skills
+claude plugin install personal@personalized-ai-skills
 ```
 
-PowerShell:
+Skills are then available in new sessions, as `/personal:<skill>` or by asking in
+plain words. Do not also copy them into `~/.claude/skills`, or each skill will be
+there twice.
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force skills\git-ops "$HOME\.claude\skills\"
+Set the `PROJECTS_ROOT` environment variable to your projects folder so
+`git-ops` knows where to look for the status report.
+
+## Update
+
+After changes are merged into `main`:
+
+```bash
+claude plugin marketplace update personalized-ai-skills
+claude plugin update personal@personalized-ai-skills
 ```
 
-Copy again after changing a skill. Set `PROJECTS_ROOT` to your projects folder
-so `git-ops` knows where to look for the status report.
+To update automatically, run `/plugin` in Claude Code, open **Marketplaces** and
+turn on auto-update for `personalized-ai-skills`.
+
+## Change or add a skill
+
+1. Edit or add `skills/<name>/` on a branch.
+2. Try it before merging, from the repository folder:
+   ```bash
+   claude --plugin-dir .
+   ```
+3. Check the manifests with `claude plugin validate .`
+4. Open a pull request and merge it.
+
+Neither manifest sets a `version`, so every new commit counts as an update.
