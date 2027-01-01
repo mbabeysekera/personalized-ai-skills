@@ -159,8 +159,10 @@ tags by hand there.
 - Choose the commit type carefully, because it sets the version: `fix` is a
   patch release, `feat` a minor one, and `!` a major one.
 - `docs` and `chore` commits do not start a release on their own.
-- Merging the release pull request publishes the release. That is the user's
-  decision, like any merge.
+- Read the release workflow to see when a release is published. If it merges
+  the release pull request itself, merging into the default branch releases the
+  change, so say that before the user merges. Otherwise, merging the release
+  pull request is the user's decision, like any merge.
 
 ## New project
 

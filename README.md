@@ -56,10 +56,16 @@ Versions follow [semantic versioning](https://semver.org/) and are managed by
 [release-please](https://github.com/googleapis/release-please). Installed copies
 update only when the `version` in `.claude-plugin/plugin.json` changes.
 
-1. Merge work into `main` with Conventional Commits messages.
-2. release-please opens, or refreshes, a release pull request.
-3. Merge that pull request. It bumps the version, updates `CHANGELOG.md`, tags
-   the commit (`vX.Y.Z`) and publishes a GitHub release.
+Releases are automatic. Merge work into `main` with Conventional Commits
+messages and the workflow does the rest:
+
+1. release-please opens a release pull request that bumps the version and
+   updates `CHANGELOG.md`.
+2. The workflow squash-merges it.
+3. release-please tags the commit (`vX.Y.Z`) and publishes a GitHub release.
+
+Merging into `main` is therefore the decision to release. Pull `main` before
+starting new work, as each release adds a commit to it.
 
 | Commit | Release |
 |---|---|
