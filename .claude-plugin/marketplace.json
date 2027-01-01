@@ -1,0 +1,8 @@
+{
+  "name": "personalized-ai-skills",
+  "description": "AI skills used for personal projects",
+  "owner": { "name": "mbabeysekera" },
+  "plugins": [
+    { "name": "personal", "source": "./", "description": "Personal project skills" }
+  ]
+}
