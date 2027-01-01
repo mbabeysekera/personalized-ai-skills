@@ -1,7 +1,11 @@
 name: release-please
 
-# Keeps a release pull request open on main. Merging it bumps the plugin version,
-# updates CHANGELOG.md, tags the commit and publishes a GitHub release.
+# Releases automatically on every push to main that has releasable commits:
+# release-please opens a release pull request, this job merges it, and
+# release-please then tags the commit and publishes the GitHub release.
+#
+# It all happens in one job because GitHub does not start a new workflow run for
+# a merge made with the workflow's own token.
 
 on:
   push:
@@ -12,12 +16,47 @@ permissions:
   issues: write
   pull-requests: write
 
+# Two releases must not run at once.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
       # Pinned to a commit so the action cannot change underneath us.
-      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+      - name: Open or refresh the release pull request
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      - name: Merge the release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pr=$(gh pr list --base main --head release-please--branches--main \
+            --label "autorelease: pending" --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then
+            echo "Nothing to release."
+            exit 0
+          fi
+          # GitHub can take a few seconds to work out that a new PR is mergeable.
+          for attempt in 1 2 3 4 5; do
+            if gh pr merge "$pr" --squash --delete-branch; then
+              exit 0
+            fi
+            echo "Merge attempt $attempt failed, retrying."
+            sleep 10
+          done
+          echo "Could not merge release pull request #$pr." >&2
+          exit 1
+
+      - name: Tag and publish the release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
