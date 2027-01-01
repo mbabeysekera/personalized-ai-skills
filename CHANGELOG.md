@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/mbabeysekera/personalized-ai-skills/compare/v1.0.0...v1.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* publish releases automatically after merge to main ([70a8b75](https://github.com/mbabeysekera/personalized-ai-skills/commit/70a8b75dbd7ada59705e923be4116d935ffd1021))
+* publish releases automatically after merge to main ([4863e48](https://github.com/mbabeysekera/personalized-ai-skills/commit/4863e489fd0a85bf526056906104d1ceea194334))
+
 ## 1.0.0 (2027-01-01)
 
 
